@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Adelante AI Marketplace — Adelante A.I. and Robotics</title>
-<meta name="description" content="The Adelante AI Marketplace: four flagship AI applications and two books from Adelante A.I. and Robotics. One-time prices, digital delivery.">
+<meta name="description" content="The Adelante AI Marketplace: four flagship AI applications and two books from Adelante A.I. and Robotics. Monthly app subscriptions, digital delivery.">
 <meta name="author" content="Anthony Rene Castro — Adelante A.I. and Robotics / Axiom Zeta Innovations">
 <style>
   :root{
@@ -195,7 +195,7 @@
   <div class="wrap hero">
     <span class="eyebrow">Adelante A.I. and Robotics</span>
     <h1>Serious AI tools, <span class="grad">built to be yours.</span></h1>
-    <p>Four flagship AI applications and two books — sold directly by the people who built them. One-time prices, digital delivery, no subscriptions.</p>
+    <p>Four flagship AI applications and two books — sold directly by the people who built them. The applications are monthly subscriptions you can cancel anytime; the books are a single one-time purchase. Everything is delivered digitally.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#apps">Browse the offerings</a>
       <a class="btn btn-ghost" href="#about">About the developer</a>
@@ -258,7 +258,7 @@
         </div>
         <div class="faq-item">
           <h4>Are these subscriptions?</h4>
-          <p>No. The applications are one-time purchases at the prices shown. You pay once; there is no monthly fee to Adelante for owning them.</p>
+          <p>The applications are monthly subscriptions at the prices shown — you keep full access while subscribed and can cancel anytime. The books are a one-time purchase, yours to keep. Either way, there are no usage fees from Adelante: with your own API key, you pay the AI provider only for what you use.</p>
         </div>
         <div class="faq-item">
           <h4>How do the applications run?</h4>
@@ -309,7 +309,7 @@ const CONFIG = {
       kind: "app",
       name: "Atlantis Reborn C.A.M.I.L.A. Foundation",
       tagline: "Field-Based Intelligence Laboratory",
-      price: 129.99,
+      price: 30.99,
       checkoutUrl: "",
       audience: "Advanced AI enthusiasts, engineers, and experimental researchers",
       summary: "A working laboratory for field-based intelligence: simulate cognitive fields, talk with the system, tune its parameters, and watch its reasoning unfold in real time.",
@@ -327,7 +327,7 @@ const CONFIG = {
       kind: "app",
       name: "STAR B.O.R.N.-A",
       tagline: "Research & Epistemic Intelligence",
-      price: 99.99,
+      price: 25.99,
       checkoutUrl: "",
       audience: "Researchers, academics, and professionals",
       summary: "A research partner built for one job: finding out what is actually true. STAR breaks claims apart, checks the evidence behind them, and tests hypotheses before you trust them.",
@@ -345,7 +345,7 @@ const CONFIG = {
       kind: "app",
       name: "Ameterasu A.I.",
       tagline: "Adaptive Cognitive Intelligence",
-      price: 79.99,
+      price: 19.99,
       checkoutUrl: "",
       audience: "Developers, creators, and productivity users",
       summary: "An adaptive cognitive assistant with a personality that develops over time — it remembers, retrieves what matters, plans ahead, and orchestrates its own simulated cognitive field.",
@@ -363,7 +363,7 @@ const CONFIG = {
       kind: "app",
       name: "RE-Genesis Intelligence",
       tagline: "Personal Adaptive AI",
-      price: 49.99,
+      price: 32.99,
       checkoutUrl: "",
       audience: "Everyday users and personal AI enthusiasts",
       summary: "A personal AI that feels personal: a living avatar, a voice you can talk to, and an interface you can make your own — with your choice of AI engines, including one that runs entirely on your own machine.",
@@ -415,7 +415,7 @@ function priceHtml(p){
     return '<span class="price-tba">Price to be announced</span>';
   }
   return '<span class="price">$' + p.price.toFixed(2) + '</span>' +
-         '<span class="price-note">' + (p.kind === "app" ? "one-time" : "digital edition") + '</span>';
+         '<span class="price-note">' + (p.kind === "app" ? "per month" : "digital edition") + '</span>';
 }
 function buyHtml(p){
   if (p.checkoutUrl && p.checkoutUrl.trim() !== "") {
