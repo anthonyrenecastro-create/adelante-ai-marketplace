@@ -41,7 +41,7 @@ detail sections render from `CONFIG`.
 ## Before launch
 
 - [x] Book prices set in `CONFIG` ($15.99 each, 2026-12-08)
-- [ ] Paste in all six Stripe
+- [x] Paste in all six Stripe
       payment links.
 - [ ] Real book manuscript files are still needed for delivery (the earlier
       `.docx` uploads were OneDrive sign-in pages, not manuscripts).
