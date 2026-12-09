@@ -123,32 +123,18 @@
     background:var(--surface);color:var(--faint);border:1px dashed var(--border);
     cursor:not-allowed;pointer-events:none;font-weight:600;
   }
-  .details-link{font-size:13.5px;text-align:center;color:var(--muted);text-decoration:none}
-  .details-link:hover{color:var(--accent)}
-
-  /* detail sections */
-  .detail{
-    margin-top:22px;background:var(--bg-2);border:1px solid var(--border);
-    border-radius:var(--radius);padding:34px 32px;
-    display:grid;grid-template-columns:1.25fr .75fr;gap:32px;
+  .card ul.feats{list-style:none;margin:2px 0 6px}
+  .card ul.feats li{
+    color:var(--muted);font-size:13.5px;padding:5px 0 5px 20px;position:relative;
+    border-bottom:1px solid rgba(35,44,68,.45);
   }
-  @media (max-width:760px){.detail{grid-template-columns:1fr}}
-  .detail h3{font-size:23px;font-weight:700;letter-spacing:-.4px;margin-bottom:4px}
-  .detail .d-tag{color:var(--gold);font-size:12px;letter-spacing:1.8px;text-transform:uppercase;font-weight:600;margin-bottom:14px}
-  .detail p{color:var(--muted);font-size:15.5px;margin-bottom:14px}
-  .detail ul{list-style:none}
-  .detail li{
-    color:var(--muted);font-size:15px;padding:7px 0 7px 24px;position:relative;
-    border-bottom:1px solid rgba(35,44,68,.55);
+  .card ul.feats li:last-child{border-bottom:none}
+  .card ul.feats li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+  .badge-soon{
+    display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.6px;
+    text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);
+    border-radius:999px;padding:6px 14px;
   }
-  .detail li:last-child{border-bottom:none}
-  .detail li::before{content:"—";position:absolute;left:0;color:var(--accent)}
-  .detail .side{
-    background:var(--surface);border:1px solid var(--border);border-radius:14px;
-    padding:22px;height:fit-content;
-  }
-  .detail .side .lbl{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
-  .detail .side .audience{font-size:15px;color:var(--text);margin-bottom:18px}
 
   /* about + faq */
   .about-box,.faq-item{
@@ -184,6 +170,7 @@
     <nav class="nav-links">
       <a href="#apps">Applications</a>
       <a href="#books">Books</a>
+      <a href="#coming-soon">Coming Soon</a>
       <a href="#about">About</a>
       <a href="#faq">Delivery &amp; Access</a>
     </nav>
@@ -195,7 +182,7 @@
   <div class="wrap hero">
     <span class="eyebrow">Adelante A.I. and Robotics</span>
     <h1>Serious AI tools, <span class="grad">built to be yours.</span></h1>
-    <p>Four flagship AI applications and two books — sold directly by the people who built them. The applications are monthly subscriptions you can cancel anytime; the books are a single one-time purchase. Everything is delivered digitally.</p>
+    <p>Four flagship AI applications and two books — sold directly by the people who built them. The applications are monthly subscriptions you can cancel anytime; the books are a single one-time purchase. Everything is delivered digitally — and two robot brains are on the way.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#apps">Browse the offerings</a>
       <a class="btn btn-ghost" href="#about">About the developer</a>
@@ -209,10 +196,9 @@
       <div class="sec-head">
         <div class="sec-kicker">Flagship Applications</div>
         <h2>Four applications, four kinds of intelligence</h2>
-        <p>Each application is a complete, working system — not a demo. Buy once, and access with setup instructions is provided after purchase.</p>
+        <p>Each application is a complete, working system — not a demo. Subscribe, and access with setup instructions is provided after checkout.</p>
       </div>
       <div class="grid" id="app-grid"></div>
-      <div id="app-details"></div>
     </div>
   </section>
 
@@ -225,7 +211,18 @@
         <p>Digital editions, delivered after purchase. The ideas behind the machines, in the author's own words.</p>
       </div>
       <div class="grid books" id="book-grid"></div>
-      <div id="book-details"></div>
+    </div>
+  </section>
+
+  <!-- COMING SOON -->
+  <section class="block" id="coming-soon">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Coming Soon</div>
+        <h2>Robot brains, in development</h2>
+        <p>Two layers of robotic autonomy from Adelante A.I. and Robotics — currently in research and testing, on their way to this marketplace.</p>
+      </div>
+      <div class="grid" id="soon-grid"></div>
     </div>
   </section>
 
@@ -289,7 +286,7 @@
   <div style="max-width:1180px;margin:0 auto;padding:20px 24px;color:#9aa6bd;font-family:sans-serif">
     This marketplace needs JavaScript enabled to show product prices and checkout buttons.
     Offerings: Atlantis Reborn C.A.M.I.L.A. Foundation, STAR B.O.R.N.-A, Ameterasu A.I., RE-Genesis Intelligence,
-    Become the Engineer, and The Technological Sovereignty Manifesto.
+    Become the Engineer, and The Technological Sovereignty Manifesto. Coming soon: Neuro-Sim and Cogni-Sim.
   </div>
 </noscript>
 
@@ -405,6 +402,42 @@ const CONFIG = {
         "Written by Anthony Rene Castro",
         "Delivered electronically after purchase"
       ]
+    },
+    {
+      id: "neuro-sim",
+      kind: "soon",
+      comingSoon: true,
+      name: "Neuro-Sim",
+      tagline: "Robot Brain — Local Response & Motion Control",
+      price: null,
+      checkoutUrl: "",
+      audience: "Robotics researchers and mobile-robot builders",
+      summary: "The reflex layer of a robot: a bio-inspired control system (distributed as SPINN NeuroSeer) that reads sensors, estimates threat, and shapes safe motion in real time — deciding, moment to moment, whether movement is permissible.",
+      features: [
+        "Sensor-to-actuator control loop for mobile robots",
+        "Spike-like synaptic traces and Lorenz-dynamics perception",
+        "PID motion control with a dedicated safety module",
+        "Optional language-model advice, screened by local safety checks",
+        "Passed 31 software tests in independent review"
+      ]
+    },
+    {
+      id: "cogni-sim",
+      kind: "soon",
+      comingSoon: true,
+      name: "Cogni-Sim",
+      tagline: "Robot Brain — Mission & Edge Cognition",
+      price: null,
+      checkoutUrl: "",
+      audience: "Robotics researchers and autonomy developers",
+      summary: "The mission layer of a robot: an executive that chooses goals, remembers context and past missions, detects failures, and decides how to recover — with a learned edge model informing its decisions.",
+      features: [
+        "Mission executive with queued goals and recovery policies",
+        "Persistent mission, object, and episodic memory",
+        "CogniSeer field-based model with spiking units",
+        "ROS 2 workspace with simulation and Nav2 integration",
+        "Health monitoring and watchdogs for supervised autonomy"
+      ]
     }
   ]
 };
@@ -424,40 +457,26 @@ function buyHtml(p){
   return '<span class="btn buy disabled" aria-disabled="true">Checkout opening soon</span>';
 }
 function cardHtml(p){
+  var feats = p.features.map(function(f){ return '<li>' + f + '</li>'; }).join("");
+  var foot = p.comingSoon
+    ? '<div class="price-row"><span class="badge-soon">Coming soon</span></div>'
+    : '<div class="price-row">' + priceHtml(p) + '</div>' + buyHtml(p);
   return '<article class="card">' +
     '<div class="tagline">' + p.tagline + '</div>' +
     '<h3>' + p.name + '</h3>' +
     '<div class="desc">' + p.summary + '</div>' +
+    '<ul class="feats">' + feats + '</ul>' +
     '<div class="who">For: ' + p.audience + '</div>' +
-    '<div class="price-row">' + priceHtml(p) + '</div>' +
-    buyHtml(p) +
-    '<a class="details-link" href="#details-' + p.id + '">Details ↓</a>' +
-  '</article>';
-}
-function detailHtml(p){
-  var feats = p.features.map(function(f){ return '<li>' + f + '</li>'; }).join("");
-  return '<article class="detail" id="details-' + p.id + '">' +
-    '<div>' +
-      '<div class="d-tag">' + p.tagline + '</div>' +
-      '<h3>' + p.name + '</h3>' +
-      '<p>' + p.summary + '</p>' +
-      '<ul>' + feats + '</ul>' +
-    '</div>' +
-    '<div class="side">' +
-      '<div class="lbl">Who it is for</div>' +
-      '<div class="audience">' + p.audience + '</div>' +
-      '<div class="price-row">' + priceHtml(p) + '</div>' +
-      buyHtml(p) +
-    '</div>' +
+    foot +
   '</article>';
 }
 (function render(){
   var apps  = CONFIG.products.filter(function(p){ return p.kind === "app"; });
   var books = CONFIG.products.filter(function(p){ return p.kind === "book"; });
-  document.getElementById("app-grid").innerHTML    = apps.map(cardHtml).join("");
-  document.getElementById("app-details").innerHTML = apps.map(detailHtml).join("");
-  document.getElementById("book-grid").innerHTML    = books.map(cardHtml).join("");
-  document.getElementById("book-details").innerHTML = books.map(detailHtml).join("");
+  var soon  = CONFIG.products.filter(function(p){ return p.kind === "soon"; });
+  document.getElementById("app-grid").innerHTML  = apps.map(cardHtml).join("");
+  document.getElementById("book-grid").innerHTML = books.map(cardHtml).join("");
+  document.getElementById("soon-grid").innerHTML = soon.map(cardHtml).join("");
 })();
 </script>
 </body>
